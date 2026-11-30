@@ -62,12 +62,12 @@
   ntp,
 }:
 let
-  version = "2.5.0p21";
+  version = "2.5.0p22";
   src = fetchFromGitHub {
     owner = "Checkmk";
     repo = "checkmk";
     tag = "v${version}";
-    hash = "sha256-6SHoynmKPywyosL/2SStBaLVYk/oLd4WXnBLqMWapFY=";
+    hash = "sha256-MkessWWAYsOl4D+ettyuT5wOyMTqzDX3qfGaE0vKwOw=";
   };
 
   executableName = p: p.meta.mainProgram or (lib.getName p);
