@@ -11,7 +11,7 @@ let
         module
         {
           services.checkmk-agent.package = probePackage;
-          system.stateVersion = "26.05";
+          system.stateVersion = "26.11";
         }
         settings
       ];
@@ -27,7 +27,7 @@ let
     "ovsSupport"
     "chronySupport"
     "postfixSupport"
-    "varnishSupport"
+    "vinylCacheSupport"
     "ntpdSupport"
   ];
   hardwareFlags = [
@@ -50,7 +50,7 @@ let
     openvswitch = pkgs.openvswitch.overrideAttrs { pname = "test-openvswitch"; };
     chrony = pkgs.chrony.overrideAttrs { pname = "test-chrony"; };
     postfix = pkgs.postfix.overrideAttrs { pname = "test-postfix"; };
-    varnish = pkgs.varnish.overrideAttrs { pname = "test-varnish"; };
+    vinyl-cache = pkgs.vinyl-cache.overrideAttrs { pname = "test-vinyl-cache"; };
   };
 
   host = {
@@ -73,9 +73,9 @@ let
         enable = true;
         package = selected.postfix;
       };
-      varnish = {
+      vinyl-cache = {
         enable = true;
-        package = selected.varnish;
+        package = selected.vinyl-cache;
       };
     };
     virtualisation.vswitch = {
@@ -127,7 +127,7 @@ let
       name: !disabled.${name}
     ) allFlags) "Explicitly disabling a check must override automatic defaults";
     assert lib.assertMsg (
-      !(disabled ? zfs) && !(disabled ? lvm2) && !(disabled ? postfix)
+      !(disabled ? zfs) && !(disabled ? lvm2) && !(disabled ? postfix) && !(disabled ? vinyl-cache)
     ) "Disabled checks must not select host tool packages";
     assert lib.assertMsg (lib.all (
       name: forced.${name}

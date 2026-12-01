@@ -1,4 +1,4 @@
-![nixpkgs version](https://img.shields.io/badge/nixpkgs-26.05-5277C3?logo=nixos)
+![nixpkgs version](https://img.shields.io/badge/nixpkgs-26.11-5277C3?logo=nixos)
 ![Checkmk version](https://img.shields.io/badge/CheckMK-2.5.0p22-15D1A0?logo=checkmk)
 
 # Checkmk agent for NixOS
@@ -14,7 +14,7 @@ Add the flake to your NixOS configuration:
 ```nix
 {
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     checkmk-agent = {
       url = "github:Oscariremma/checkmk-agent.nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -141,7 +141,7 @@ Its [server-side extension](https://github.com/virus2500/checkmk_nut) is **requi
 
 ## Optional features
 
-Monitoring for ZFS, LVM, multipath, Open vSwitch, Chrony, Postfix, Varnish, and ntpd
+Monitoring for ZFS, LVM, multipath, Open vSwitch, Chrony, Postfix, Vinyl Cache, and ntpd
 defaults to the host's configured support or services. LVM support is enabled by
 default in NixOS, even without logical volumes. IPMI, dmraid, and MegaRAID are
 opt-in. Override feature defaults through the service:
