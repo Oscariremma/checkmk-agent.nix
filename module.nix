@@ -40,9 +40,9 @@ let
     postfixSupport =
       feature "Enable Postfix monitoring." config.services.postfix.enable
         "config.services.postfix.enable";
-    varnishSupport =
-      feature "Enable Varnish monitoring." config.services.varnish.enable
-        "config.services.varnish.enable";
+    vinylCacheSupport =
+      feature "Enable Vinyl Cache monitoring." config.services.vinyl-cache.enable
+        "config.services.vinyl-cache.enable";
     ntpdSupport =
       feature "Enable ntpd monitoring." config.services.ntp.enable
         "config.services.ntp.enable";
@@ -74,8 +74,8 @@ let
     // lib.optionalAttrs (cfg.postfixSupport && config.services.postfix.enable) {
       postfix = config.services.postfix.package;
     }
-    // lib.optionalAttrs (cfg.varnishSupport && config.services.varnish.enable) {
-      varnish = config.services.varnish.package;
+    // lib.optionalAttrs (cfg.vinylCacheSupport && config.services.vinyl-cache.enable) {
+      vinyl-cache = config.services.vinyl-cache.package;
     };
 in
 {

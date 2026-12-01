@@ -56,8 +56,8 @@
   megacli,
   postfixSupport ? true,
   postfix,
-  varnishSupport ? false,
-  varnish,
+  vinylCacheSupport ? false,
+  vinyl-cache,
   ntpdSupport ? false,
   ntp,
 }:
@@ -233,6 +233,10 @@ stdenv.mkDerivation {
       substituteInPlace "$out/bin/check_mk_agent" --replace-fail /usr/sbin/ssmtp ${postfix}
     ''}
 
+    ${lib.optionalString vinylCacheSupport ''
+      substituteInPlace "$out/bin/check_mk_agent" --replace-fail varnishstat vinylstat
+    ''}
+
     for cfg in agents/scripts/super-server/0_systemd/*.{service,socket,fallback}; do
       substitute "$cfg" "$out/lib/systemd/system/$(basename $cfg)" \
         --replace-quiet /usr/bin/waitmax $out/bin/waitmax \
@@ -293,7 +297,7 @@ stdenv.mkDerivation {
             freeipmi
           ]
           ++ lib.optional ovsSupport openvswitch
-          ++ lib.optional varnishSupport varnish
+          ++ lib.optional vinylCacheSupport vinyl-cache
           ++ lib.optional postfixSupport postfix
           ++ lib.optionals megaraidSupport [
             megacli
