@@ -62,12 +62,12 @@
   ntp,
 }:
 let
-  version = "2.5.0p22";
+  version = "2.5.0p24";
   src = fetchFromGitHub {
     owner = "Checkmk";
     repo = "checkmk";
     tag = "v${version}";
-    hash = "sha256-MkessWWAYsOl4D+ettyuT5wOyMTqzDX3qfGaE0vKwOw=";
+    hash = "sha256-6JJ0M2/dUV2/cDGw9EKaln+Q4LqvhZ4SdEBplJzKkEI=";
   };
 
   executableName = p: p.meta.mainProgram or (lib.getName p);
@@ -122,7 +122,7 @@ let
       strictDeps = true;
       __structuredAttrs = true;
 
-      cargoHash = "sha256-XBS5XyN2bcrEv9/gMbQ0holEGjYOGoUkshebMcoSBwU=";
+      cargoHash = "sha256-C2HQo0K9cl0OO+Qi7u+xYWQ5R4WMaRRtKV+anOnxxlo=";
       cargoBuildFlags = [
         "-p"
         "cmk-agent-ctl"
